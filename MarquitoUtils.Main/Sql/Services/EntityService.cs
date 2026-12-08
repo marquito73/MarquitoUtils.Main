@@ -16,6 +16,15 @@ namespace MarquitoUtils.Main.Sql.Services
         public DefaultDbContext DbContext { get; set; }
         public EntityCache EntityCache { get; set; }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EntityService"/> class.
+        /// </summary>
+        /// <param name="dbContext">The database context used by the service.</param>
+        public EntityService(DefaultDbContext dbContext)
+        {
+            this.DbContext = dbContext;
+        }
+
         private ISet<string> GetIncludes<T>()
         {
             ISet<string> includes = new HashSet<string>();

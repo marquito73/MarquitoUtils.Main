@@ -1,11 +1,7 @@
-﻿using MarquitoUtils.Main.Sql.Entities;
+﻿using MarquitoUtils.Main.Sql.Context;
+using MarquitoUtils.Main.Sql.Entities;
 using MarquitoUtils.Main.Sql.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MarquitoUtils.Main.Import.Services
 {
@@ -14,6 +10,14 @@ namespace MarquitoUtils.Main.Import.Services
     /// </summary>
     public class ImportService : EntityService, IImportService
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImportService"/> class.
+        /// </summary>
+        /// <param name="dbContext">The database context used by the service.</param>
+        public ImportService(DefaultDbContext dbContext) : base(dbContext)
+        {
+        }
+
         public Entity? FindEntityById(int id, Type entityType)
         {
             // Get the generic type definition

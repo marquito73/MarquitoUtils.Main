@@ -1,5 +1,4 @@
 ﻿using MarquitoUtils.Main.Sql.Attributes;
-using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -10,7 +9,6 @@ namespace MarquitoUtils.Main.Sql.Entities.UserTracking
     /// </summary>
     [Serializable]
     [Table("user_track_history")]
-    [Index(nameof(Id), IsUnique = true, Name = "pk_user_track_history")]
     public class UserTrackHistory : Entity
     {
         /// <summary>

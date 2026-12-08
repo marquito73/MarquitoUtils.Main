@@ -1,5 +1,4 @@
 ﻿using MarquitoUtils.Main.Sql.Attributes;
-using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -10,7 +9,6 @@ namespace MarquitoUtils.Main.Sql.Entities.History
     /// </summary>
     [Serializable]
     [Table("script_history")]
-    [Index(nameof(Id), IsUnique = true, Name = "pk_script_history")]
     public class ScriptHistory : Entity
     {
         /// <summary>

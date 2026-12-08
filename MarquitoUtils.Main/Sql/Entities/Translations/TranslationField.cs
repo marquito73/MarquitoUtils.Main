@@ -12,7 +12,6 @@ namespace MarquitoUtils.Main.Sql.Entities.Translations
     /// </summary>
     [Serializable]
     [Table("translation_field")]
-    [Index(nameof(Id), IsUnique = true, Name = "pk_translation_field")]
     [Index(nameof(TranslationEntityId), nameof(TranslationEntityClass), nameof(TranslationEntityProperty), IsUnique = true, Name = "ix_translation_field")]
     public class TranslationField : Entity
     {
