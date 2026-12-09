@@ -19,26 +19,26 @@ namespace MarquitoUtils.Main.Common.Enums
 
     public static class EnumContentTypes
     {
-        public static EnumContentTypeAttr Attr(this EnumContentType contentType)
+        public static EnumContentTypeAttr Attr(this ColumnType contentType)
         {
-            return EnumUtils.GetAttr<EnumContentTypeAttr, EnumContentType>(contentType);
+            return EnumUtils.GetAttr<EnumContentTypeAttr, ColumnType>(contentType);
         }
 
-        public static string GetCssClass(this EnumContentType contentType)
+        public static string GetCssClass(this ColumnType contentType)
         {
             EnumContentTypeAttr contentTypeAttr
-                = EnumUtils.GetAttr<EnumContentTypeAttr, EnumContentType>(contentType);
+                = EnumUtils.GetAttr<EnumContentTypeAttr, ColumnType>(contentType);
             return Attr(contentType).CssClass;
         }
 
-        public static string GetGridCssClass(this EnumContentType contentType)
+        public static string GetGridCssClass(this ColumnType contentType)
         {
             return "grid_" + GetCssClass(contentType);
         }
     }
 
     [DataContract]
-    public enum EnumContentType
+    public enum ColumnType
     {
         [EnumMember]
         [EnumContentTypeAttr("content_text")] Text,

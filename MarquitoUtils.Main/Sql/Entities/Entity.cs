@@ -155,50 +155,46 @@ namespace MarquitoUtils.Main.Sql.Entities
             return constraints;
         }
 
-        public EnumContentType GetContentType(string columnName)
+        public ColumnType GetColumnType(string columnName)
         {
-            EnumContentType contentType;
+            ColumnType contentType;
 
             object value = this.GetFieldValue<object>(columnName);
 
             switch (this.GetDataType(columnName))
             {
                 case DataType.Password:
-                    contentType = EnumContentType.Password;
+                    contentType = ColumnType.Password;
                     break;
                 case DataType.Currency:
-                    contentType = EnumContentType.Currency;
+                    contentType = ColumnType.Currency;
                     break;
                 case DataType.EmailAddress:
-                    contentType = EnumContentType.EmailAddress;
+                    contentType = ColumnType.EmailAddress;
                     break;
                 case DataType.PhoneNumber:
-                    contentType = EnumContentType.PhoneNumber;
+                    contentType = ColumnType.PhoneNumber;
                     break;
                 case DataType.Upload:
-                    contentType = EnumContentType.Binary;
+                    contentType = ColumnType.Binary;
                     break;
                 case DataType.Custom:
                 default:
                     switch (value)
                     {
-                        case bool b:
-                            contentType = EnumContentType.Boolean;
+                        case bool:
+                            contentType = ColumnType.Boolean;
                             break;
-                        case long l:
-                            contentType = EnumContentType.Number;
+                        case long:
+                        case int:
+                        case short:
+                            contentType = ColumnType.Number;
                             break;
-                        case int i:
-                            contentType = EnumContentType.Number;
-                            break;
-                        case short s:
-                            contentType = EnumContentType.Number;
-                            break;
-                        case string s:
-                            contentType = EnumContentType.Text;
+                        case string:
+                            contentType = ColumnType.Text;
                             break;
                         default:
-                            contentType = EnumContentType.Text;
+                            contentType = ColumnType.Text;
                             break;
                     }
                     break;
