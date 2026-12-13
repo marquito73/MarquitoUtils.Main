@@ -152,23 +152,33 @@ namespace MarquitoUtils.Main.Sql.Services
             return matchConstraints;
         }
 
-        public void PersistEntity<T>(T entity) where T : Entity, IEntity
+        public void PersistEntity<T>(T entity, bool useIdentityInsert = false) where T : Entity, IEntity
         {
-            if (Utils.IsNotNull(entity.Id))
+            // Persist entity with identity insert, we need to set the Id of the entity,
+            // and we need to get the max Id of the entity type from the database
+            if (useIdentityInsert)
             {
-                int newId = 1;
-
-                List<T> entities = this.GetEntityList<T>(true);
-
-                if (Utils.IsNotEmpty(entities))
+                if (Utils.IsNotNull(entity.Id))
                 {
+                    int newId = 1;
 
-                    newId = entities.Max(entity => entity.Id) + 1;
+                    List<T> entities = this.GetEntityList<T>(true);
+
+                    if (Utils.IsNotEmpty(entities))
+                    {
+
+                        newId = entities.Max(entity => entity.Id) + 1;
+                    }
+
+                    this.DbContext.Set<T>().Add(entity);
+
+                    entity.Id = newId;
                 }
-
+            }
+            // Persist entity without identity insert
+            else
+            {
                 this.DbContext.Set<T>().Add(entity);
-
-                entity.Id = newId;
             }
         }
 
@@ -258,7 +268,6 @@ namespace MarquitoUtils.Main.Sql.Services
 
         public bool FlushData(out Exception exception)
         {
-            bool dataHasFlushed = false;
             exception = null;
 
             using (IDbContextTransaction ts = this.DbContext.Database.BeginTransaction())
@@ -268,7 +277,8 @@ namespace MarquitoUtils.Main.Sql.Services
                     this.DbContext.SaveChanges();
 
                     ts.Commit();
-                    dataHasFlushed = true;
+
+                    return true;
                 }
                 catch (Exception ex)
                 {
@@ -277,7 +287,7 @@ namespace MarquitoUtils.Main.Sql.Services
                 }
             }
 
-            return dataHasFlushed;
+            return false;
         }
     }
 }

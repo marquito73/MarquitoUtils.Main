@@ -70,7 +70,8 @@ namespace MarquitoUtils.Main.Sql.Services
         /// </summary>
         /// <typeparam name="T">The entity type</typeparam>
         /// <param name="entity">The entity to persist</param>
-        public void PersistEntity<T>(T entity)
+        /// <param name="useIdentityInsert">Whether to use identity insert</param>
+        public void PersistEntity<T>(T entity, bool useIdentityInsert = false)
             where T : Entity, IEntity;
 
         /// <summary>
