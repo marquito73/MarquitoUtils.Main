@@ -39,6 +39,9 @@ namespace MarquitoUtils.Main.Sql.Attributes
                     case nameof(Int32):
                         this.TypeName = "int";
                         break;
+                    case nameof(Decimal):
+                        this.TypeName = "decimal";
+                        break;
                     case nameof(DateTime):
                         this.TypeName = typeof(T).Name.ToLower();
                         break;
